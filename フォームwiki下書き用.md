@@ -20,8 +20,13 @@ Request.Form["hoge"];
 ```
 
 なお、ここでは `type="text"` を例に上げましたが、他の type でも同様です。
-## ファイルアップロード
-### テキストファイル
-### 画像ファイル
-## 各種挙動補足・メモなど
-### 同じ名前のフォームが複数ある場合
+## ファイルの取得方法
+フォームから送信したファイルを取得したい場合、 [Request.Files プロパティ](https://msdn.microsoft.com/ja-jp/library/24zf1t3t(v=vs.110).aspx) から取得が可能です。  
+HTML 側の form タグに `enctype="multipart/form-data"` が指定されていないとファイルコレクションが取得されないため留意が必要です。
+```C#
+//<input type="file" name="hogefile"> で送信したファイルの取得
+Request.File["hogefile"];
+```
+## 取得時の型まとめ
+## 画像アップロードについて
+## 同じ名前のフォームが複数ある場合
