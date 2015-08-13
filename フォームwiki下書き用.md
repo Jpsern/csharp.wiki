@@ -27,6 +27,10 @@ HTML 側の form タグに `enctype="multipart/form-data"` が指定されてい
 //<input type="file" name="hogefile"> で送信したファイルの取得
 Request.File["hogefile"];
 ```
-## 取得時の型まとめ
+## 取得時の型について
+実験中に気になった点をメモします。
+- `Request.QueryString`, `Request.Form` 共に戻り値は String 型になります。
+- チェックボックスのように複数の値が送信できる入力フォームであっても、サーバーで取得した場合 **カンマ区切りの文字列** になり、String 型であることは変わりありません。GET、POST共に同じ動きをします。
+
 ## 画像アップロードについて
 ## 同じ名前のフォームが複数ある場合
