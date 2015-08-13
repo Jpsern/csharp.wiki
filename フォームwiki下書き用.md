@@ -18,6 +18,8 @@ Request.Formプロパティから取得
 //<input type="text" name="hoge"> の値を取得
 Request.Form["hoge"];
 ```
+
+なお、ここでは `type="text"` を例に上げましたが、他の type でも同様です。
 ## ファイルアップロード
 ### テキストファイル
 ### 画像ファイル
