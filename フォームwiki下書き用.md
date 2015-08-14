@@ -29,8 +29,11 @@ Request.File["hogefile"];
 ```
 ## 取得時の型について
 実験中に気になった点をメモします。
-- `Request.QueryString`, `Request.Form` 共に戻り値は String 型になります。
-- チェックボックスのように複数の値が送信できる入力フォームであっても、サーバーで取得した場合 **カンマ区切りの文字列** になり、String 型であることは変わりありません。GET、POST共に同じ動きをします。
+- `Request.QueryString["param_key"]`, `Request.Form["param_key"]` 共に戻り値は String 型になります。
+- チェックボックスのように複数の値が送信できる入力フォームであっても、サーバーで取得した場合 **カンマ区切りの文字列** になり、String 型であることは変わりありません。(配列などにはならないです。)GET、POST共に同じ動きをします。
+- `Request.Files["param_key"]` の戻り値は [`HttpPostedFile`](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile(v=vs.90).aspx) クラスのオブジェクトです。ファイルの種類やファイルの有無を問わず、常にこのオブジェクトが取得されます。
 
 ## 画像アップロードについて
+
+
 ## 同じ名前のフォームが複数ある場合
