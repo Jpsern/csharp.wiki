@@ -29,6 +29,16 @@ HTML 側の form タグに `enctype="multipart/form-data"` が指定されてい
 //<input type="file" name="hogefile"> で送信したファイルの取得
 Request.File["hogefile"];
 ```
+
+## ファイルをサーバーに保存
+[HttpPostedFile.SaveAs メソッド](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile.saveas(v=vs.90).aspx) で保存可能です。  
+引数は物理パスが必要です。(物理パス指定でないと例外になります)
+```C#
+HttpPostedFile file = Request.Files["param_key"];
+String file_path = "C:\Users\SDP5008\Desktop\"+file.FileName;
+file.SaveAs(file_path);
+```
+
 ## 取得時の型について
 実験中に気になった点をメモします。
 - `Request.QueryString["param_key"]`, `Request.Form["param_key"]` 共に戻り値は String 型になります。
