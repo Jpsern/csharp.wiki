@@ -2,7 +2,7 @@
 
 # C#(ASP.net)でのフォームについて
 ## 概要
-C# における $_GET, $_POST, $_FILES の代替手段や、C# 特有のフォームの動きなどをこのWikiにまとめていく予定です。
+C# で、PHP の $_GET, $_POST, $_FILES のような値取得の代替手段や、C# 特有のフォームの動きなどをこのWikiにまとめていく予定です。
 
 ## 基本的な取得方法
 [Page クラスの Request プロパティ](https://msdn.microsoft.com/ja-jp/library/system.web.ui.page.request(v=vs.110).aspx) から取得する方法がわりと簡単です。
