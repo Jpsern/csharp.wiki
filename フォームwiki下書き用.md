@@ -39,6 +39,19 @@ String file_path = "C:\Users\SDP5008\Desktop\"+file.FileName;
 file.SaveAs(file_path);
 ```
 
+## 生のPOSTデータについて
+POST送信されているリクエストの中身を直接確認したい場合は、[StreamReader クラス](https://msdn.microsoft.com/ja-jp/library/system.io.streamreader(v=vs.90).aspx) を使うことで可能です。
+
+```C#
+StreamReader reader = new StreamReader(Request.InputStream);
+var result = reader.ReadToEnd();//@return String
+```
+
+### 備考
+StreamReader はさまざまな初期化パターンがあります。
+上記では Stream 型のオブジェクトを引数に渡していますが、例えば読み取り対象が特定のファイルである場合、`Request.Files["param_key"].InputStream` だけではなく、そのファイルの物理パスを渡しても読み取りが可能です。
+詳しくは [StreamReader コンストラクタ](https://msdn.microsoft.com/ja-jp/library/system.io.streamreader.streamreader(v=vs.90).aspx) をご覧ください。
+
 ## 取得時の型について
 実験中に気になった点をメモします。
 - `Request.QueryString["param_key"]`, `Request.Form["param_key"]` 共に戻り値は String 型になります。
