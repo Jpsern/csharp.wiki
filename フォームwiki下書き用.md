@@ -44,7 +44,7 @@ POST送信されているリクエストの中身を直接確認したい場合�
 
 ```C#
 StreamReader reader = new StreamReader(Request.InputStream);
-var result = reader.ReadToEnd();//@return String
+var result = reader.ReadToEnd();//@return System.String
 ```
 
 ### 備考
