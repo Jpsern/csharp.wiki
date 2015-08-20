@@ -59,9 +59,6 @@ StreamReader はさまざまな初期化パターンがあります。
 - `Request.Files["param_key"]` の戻り値は [`HttpPostedFile`](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile(v=vs.90).aspx) クラスのオブジェクトです。ファイルの種類やファイルの有無を問わず、常にこのオブジェクトが取得されます。
 
 ## 画像アップロードについて
-※書こうとする内容の概要(記事ができたらあとで消す)
-・前項までと違い、テキストデータではないという点(バイナリデータである）
-・Request.BinaryRead メソッドを使う(未検証。なので確認してからwikiに書く)
-
+- アップロードされたファイルをそのまま保存する場合は、前述の [HttpPostedFile.SaveAs メソッド](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile.saveas(v=vs.90).aspx) だけでOKです。
 
 ## 同じ名前のフォームが複数ある場合
