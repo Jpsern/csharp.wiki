@@ -12,16 +12,17 @@ GET, POST それぞれの取得方法は以下のとおりです。
 Request.QueryStringプロパティから取得
 ```C#
 //<input type="text" name="hoge"> の値を取得
-Request.QueryString["hoge"];
+String hoge = Request.QueryString["hoge"];
 ```
 ### POST
 Request.Formプロパティから取得
 ```C#
 //<input type="text" name="hoge"> の値を取得
-Request.Form["hoge"];
+String hoge = Request.Form["hoge"];
 ```
-
+戻り値はいずれも String 型です。
 なお、ここでは `type="text"` を例に上げましたが、他の type でも同様です。
+
 ## ファイルの取得方法
 フォームから送信したファイルを取得したい場合、 [Request.Files プロパティ](https://msdn.microsoft.com/ja-jp/library/24zf1t3t(v=vs.110).aspx) から取得が可能です。  
 HTML 側の form タグに `enctype="multipart/form-data"` が指定されていないとファイルコレクションが取得されないため留意が必要です。
@@ -68,8 +69,7 @@ StreamReader はさまざまな初期化パターンがあります。
 
 ## 取得時の型について
 実験中に気になった点をメモします。
-- `Request.QueryString["param_key"]`, `Request.Form["param_key"]` 共に戻り値は String 型になります。
-- チェックボックスのように複数の値が送信できる入力フォームであっても、サーバーで取得した場合 **カンマ区切りの文字列** になり、String 型であることは変わりありません。(配列などにはならないです。)GET、POST共に同じ動きをします。
+- チェックボックスのように複数の値が送信できる入力フォームの場合、サーバーで取得した場合 **カンマ区切りの文字列** が取得されます。GET、POST共に同じ動きをします。
 - `Request.Files["param_key"]` の戻り値は [`HttpPostedFile`](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile(v=vs.90).aspx) クラスのオブジェクトです。ファイルの種類やファイルの有無を問わず、常にこのオブジェクトが取得されます。
 
 ## 画像アップロードについて
