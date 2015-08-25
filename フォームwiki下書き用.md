@@ -32,11 +32,25 @@ Request.File["hogefile"];
 
 ## ファイルをサーバーに保存
 [HttpPostedFile.SaveAs メソッド](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile.saveas(v=vs.90).aspx) で保存可能です。  
-引数は物理パスが必要です。(物理パス指定でないと例外になります)
+引数は **物理パス** が必要です。(物理パス指定でないと例外になります)
 ```C#
 HttpPostedFile file = Request.Files["param_key"];
-String file_path = "C:\Users\SDP5008\Desktop\"+file.FileName;
+String file_path = "C:\Projects\site\MyWebSite"+file.FileName;
 file.SaveAs(file_path);
+```
+
+### 仮想パス → 物理パス
+[Page.MapPath メソッド](https://msdn.microsoft.com/ja-jp/library/system.web.ui.page.mappath(v=vs.90).aspx) を使うとt手っ取り早く物理パスの取得が可能です。
+メソッドの引数に仮想パスを渡すと物理パスが返ってきます。戻り値は String 型です。
+```C#
+String path = Page.MapPath("sample.txt");//=> "C:\Projects\site\MyWebSite\sample.txt"
+```
+
+前述のファイルをサーバーに保存するコードも以下のように書き換えが可能です。
+(保存するディレクトリが違う場合は別途保存先の物理パス指定が必要です。)
+```C#
+HttpPostedFile file = Request.Files["param_key"];
+file.SaveAs(Page.MapPath(file.FileName));
 ```
 
 ## 生のPOSTデータについて
