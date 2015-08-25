@@ -73,6 +73,36 @@ StreamReader はさまざまな初期化パターンがあります。
 - `Request.Files["param_key"]` の戻り値は [`HttpPostedFile`](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile(v=vs.90).aspx) クラスのオブジェクトです。ファイルの種類やファイルの有無を問わず、常にこのオブジェクトが取得されます。
 
 ## 画像アップロードについて
-- アップロードされたファイルをそのまま保存する場合は、前述の [HttpPostedFile.SaveAs メソッド](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile.saveas(v=vs.90).aspx) だけでOKです。
+- アップロードされたファイルをそのまま保存する場合は、前述の [HttpPostedFile.SaveAs メソッド](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile.saveas(v=vs.90).aspx) だけでOKです。  
 
-## 同じ名前のフォームが複数ある場合
+
+## 同じ名前のフォームが複数ある場合の挙動
+`input` 要素の `type` によって異なります。  
+### `type="file"`
+サーバーで取得できるのは **最初のフォーム** にセットされたファイルだけです。
+例えば以下のようなフォームがあった場合、サーバーでは sample01.txt だけが取得できます。
+```HTML
+<input type="file" name="hoge"> <!--sample01.txt をセット-->
+<input type="file" name="hoge"> <!--sample02.txt をセット-->
+```
+
+### `type="file"` 以外
+カンマ区切りの文字列になります。
+
+たとえば、こんな色んなtypeのフォームが混ざっている場合
+```HTML
+<ol>
+  <li><input type="text" name="hoge" ></li><!--"aaaa"と入力-->
+  <li><input type="text" name="hoge" ></li><!--"bbbb"と入力-->
+  <li><textarea name="hoge"></textarea></li><!--"cccc"と入力-->
+</ol>
+```
+これをサーバーで取得すると、このようなカンマで区切られただけの一つの文字列になります。
+```
+"aaaa,bbbb,cccc"
+```
+ちなみに3番目以外のフォームに何も入力しなかった場合
+```
+",,cccc"
+```
+となります。
