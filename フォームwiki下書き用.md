@@ -7,7 +7,7 @@
 1. [基本的な取得方法](/tomita-ychr/csharp/wiki/フォームwiki下書き用#基本的な取得方法)
 1. [ファイルの取得方法](/tomita-ychr/csharp/wiki/フォームwiki下書き用#ファイルの取得方法)
 1. [ファイルをサーバーに保存](/tomita-ychr/csharp/wiki/フォームwiki下書き用#ファイルをサーバーに保存)
-1. [生POSTデータについて](/tomita-ychr/csharp/wiki/フォームwiki下書き用#生POSTデータについて)
+1. [生POSTデータについて](/tomita-ychr/csharp/wiki/フォームwiki下書き用#生postデータについて)
 1. [注意点](/tomita-ychr/csharp/wiki/フォームwiki下書き用#注意点)
 
 ## 概要
