@@ -30,6 +30,7 @@ HTML 側の form タグに `enctype="multipart/form-data"` が指定されてい
 //<input type="file" name="hogefile"> で送信したファイルの取得
 Request.File["hogefile"];
 ```
+なお、`Request.Files["param_key"]` の戻り値は [`HttpPostedFile`](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile(v=vs.90).aspx) クラスのオブジェクトです。ファイルの種類やファイルの有無を問わず、常にこのオブジェクトが取得されます。そのため、入力値チェックを実装する場合、HttpPostedFile そのものではなく、各プロパティ等を見てチェックする必要があります。
 
 ## ファイルをサーバーに保存
 [HttpPostedFile.SaveAs メソッド](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile.saveas(v=vs.90).aspx) で保存可能です。  
@@ -67,18 +68,29 @@ StreamReader はさまざまな初期化パターンがあります。
 上記では Stream 型のオブジェクトを引数に渡していますが、例えば読み取り対象が特定のファイルである場合、`Request.Files["param_key"].InputStream` だけではなく、そのファイルの物理パスを渡しても読み取りが可能です。
 詳しくは [StreamReader コンストラクタ](https://msdn.microsoft.com/ja-jp/library/system.io.streamreader.streamreader(v=vs.90).aspx) をご覧ください。
 
-## 取得時の型について
-実験中に気になった点をメモします。
-- チェックボックスのように複数の値が送信できる入力フォームの場合、サーバーで取得した場合 **カンマ区切りの文字列** が取得されます。GET、POST共に同じ動きをします。
-- `Request.Files["param_key"]` の戻り値は [`HttpPostedFile`](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile(v=vs.90).aspx) クラスのオブジェクトです。ファイルの種類やファイルの有無を問わず、常にこのオブジェクトが取得されます。
+## 注意点
+### チェックボックス使用時の挙動
+チェックボックスのように複数の値が送信できる入力フォームの場合、サーバーで取得した場合 **カンマ区切りの文字列** が取得されます。GET、POST共に同じ動きをします。PHP とは異なり、値の上書きは行われません。
 
-## 画像アップロードについて
-- アップロードされたファイルをそのまま保存する場合は、前述の [HttpPostedFile.SaveAs メソッド](https://msdn.microsoft.com/ja-jp/library/system.web.httppostedfile.saveas(v=vs.90).aspx) だけでOKです。  
+例えば、以下のようなチェックボックスがあったとします。(ひとまず `method="POST"` とします)
+```HTML
+<input type="checkbox" name="lang" value="jp">
+<input type="checkbox" name="lang" value="en">
+<input type="checkbox" name="lang" value="ko">
+```
 
+全てにチェックを入れて、サーバーで値を取得した場合、以下のようになります。
+```PHP
+//PHP
+$_POST["lang"]//=> string "ko"
+```
+```C#
+Request.Form["lang"]//=> string "jp,en,ko"
+```
 
-## 同じ名前のフォームが複数ある場合の挙動
+### 同じ名前のフォームが複数ある場合の挙動
 `input` 要素の `type` によって異なります。  
-### `type="file"`
+#### `type="file"`
 サーバーで取得できるのは **最初のフォーム** にセットされたファイルだけです。
 例えば以下のようなフォームがあった場合、サーバーでは sample01.txt だけが取得できます。
 ```HTML
@@ -86,7 +98,7 @@ StreamReader はさまざまな初期化パターンがあります。
 <input type="file" name="hoge"> <!--sample02.txt をセット-->
 ```
 
-### `type="file"` 以外
+#### `type="file"` 以外
 カンマ区切りの文字列になります。
 
 たとえば、こんな色んなtypeのフォームが混ざっている場合
