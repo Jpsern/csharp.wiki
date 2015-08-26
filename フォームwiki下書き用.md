@@ -1,6 +1,15 @@
 ※完成したら会社のリポジトリへ引越し予定
 
 # C#(ASP.net)でのフォームについて
+
+## 目次
+1. [概要](/tomita-ychr/csharp/wiki/フォームwiki下書き用#概要)
+1. [基本的な取得方法](/tomita-ychr/csharp/wiki/フォームwiki下書き用#基本的な取得方法)
+1. [ファイルの取得方法](/tomita-ychr/csharp/wiki/フォームwiki下書き用#ファイルの取得方法)
+1. [ファイルをサーバーに保存](/tomita-ychr/csharp/wiki/フォームwiki下書き用#ファイルをサーバーに保存)
+1. [生POSTデータについて](/tomita-ychr/csharp/wiki/フォームwiki下書き用#生POSTデータについて)
+1. [注意点](/tomita-ychr/csharp/wiki/フォームwiki下書き用#注意点)
+
 ## 概要
 C# で、PHP の $_GET, $_POST, $_FILES のような値取得の代替手段や、C# 特有のフォームの動きなどをこのWikiにまとめていく予定です。
 
@@ -55,7 +64,7 @@ HttpPostedFile file = Request.Files["param_key"];
 file.SaveAs(Page.MapPath(file.FileName));
 ```
 
-## 生のPOSTデータについて
+## 生POSTデータについて
 POST送信されているリクエストの中身を直接確認したい場合は、[StreamReader クラス](https://msdn.microsoft.com/ja-jp/library/system.io.streamreader(v=vs.90).aspx) を使うことで可能です。
 
 ```C#
