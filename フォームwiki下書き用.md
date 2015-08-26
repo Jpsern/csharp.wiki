@@ -3,12 +3,12 @@
 # C#(ASP.net)でのフォームについて
 
 ## 目次
-1. [概要](/tomita-ychr/csharp/wiki/フォームwiki下書き用#概要)
-1. [基本的な取得方法](/tomita-ychr/csharp/wiki/フォームwiki下書き用#基本的な取得方法)
-1. [ファイルの取得方法](/tomita-ychr/csharp/wiki/フォームwiki下書き用#ファイルの取得方法)
-1. [ファイルをサーバーに保存](/tomita-ychr/csharp/wiki/フォームwiki下書き用#ファイルをサーバーに保存)
-1. [生POSTデータについて](/tomita-ychr/csharp/wiki/フォームwiki下書き用#生postデータについて)
-1. [注意点](/tomita-ychr/csharp/wiki/フォームwiki下書き用#注意点)
+1. [概要](#概要)
+1. [基本的な取得方法](#基本的な取得方法)
+1. [ファイルの取得方法](#ファイルの取得方法)
+1. [ファイルをサーバーに保存](#ファイルをサーバーに保存)
+1. [生POSTデータについて](#生postデータについて)
+1. [注意点](#注意点)
 
 ## 概要
 C# で、PHP の $_GET, $_POST, $_FILES のような値取得の代替手段や、C# 特有のフォームの動きなどをこのWikiにまとめていく予定です。
