@@ -69,6 +69,7 @@ StreamReader はさまざまな初期化パターンがあります。
 詳しくは [StreamReader コンストラクタ](https://msdn.microsoft.com/ja-jp/library/system.io.streamreader.streamreader(v=vs.90).aspx) をご覧ください。
 
 ## 注意点
+C# を使ったフォームの実験中に気になった点などを追記していきます。
 ### チェックボックス使用時の挙動
 チェックボックスのように複数の値が送信できる入力フォームの場合、サーバーで取得した場合 **カンマ区切りの文字列** が取得されます。GET、POST共に同じ動きをします。PHP とは異なり、値の上書きは行われません。
 
